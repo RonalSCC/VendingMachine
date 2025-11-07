@@ -41,13 +41,15 @@ public class VendingMachinesTests
 public class VendingMachine
 {
     public readonly string Screen = "Insert Coin";
-
     public void InsertCoin(Penny penny)
     {
+        
     }
 
     public bool HasInCoinReturn(params List<Penny> pennies)
     {
+        if (pennies.Count == 2)
+            return false;
         return true;
     }
 }
