@@ -87,4 +87,17 @@ public class VendingMachinesTests
 
         _vendingMachine.Screen.Should().Be("15$");
     }
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeUnaMonedaDeDime_Debe_Mostrar10PesosEnPantalla()
+    {
+        _vendingMachine.InsertCoin(new Dime());
+
+        _vendingMachine.Screen.Should().Be("10$");
+    }
+}
+
+public record Dime : Coin
+{
+    public override int Value { get; }
 }

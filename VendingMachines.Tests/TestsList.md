@@ -4,7 +4,7 @@
 
 * ✅Cuando la maquina inicia debe decir "Insert Coin"
 * ✅Si ingresan moneda de Penny debe rechazarla
-* Si ingresan moneda de Nickel la pantalla debe decir "5$"
+* ✅Si ingresan moneda de Nickel la pantalla debe decir "5$"
 * Si ingresan dos monedas de Nickel la pantalla debe decir "10$"
 * Si ingresan tres monedas de Nickel la pantalla debe decir "15$"
 * Si ingresan moneda de Dime la pantalla debe decir "10$"

@@ -14,6 +14,10 @@ public class VendingMachine
             _currentCoins.Add(coin);
             Screen = $"{CurrentAmount}$";
         }
+        else if (coin is Dime)
+        {
+            Screen = "10$";
+        }
         else
         {
             _coinReturn.Add(coin);
