@@ -20,7 +20,10 @@ public class VendingMachine
         }
         else
         {
-            Screen = "25$";
+            if (Screen == "25$")
+                Screen = "50$";
+            else
+                Screen = "25$";
         }
 
     }

@@ -124,6 +124,17 @@ public class VendingMachinesTests
 
         _vendingMachine.Screen.Should().Be("25$");
     }
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeDosMonedasDeQuarter_Debe_Mostrar50PesosEnPantalla()
+    {
+        _vendingMachine.InsertCoin(new Quarter());
+        
+        _vendingMachine.InsertCoin(new Quarter());
+        
+        _vendingMachine.Screen.Should().Be("50$");
+        
+    }
 }
 
 public record Quarter : Coin
