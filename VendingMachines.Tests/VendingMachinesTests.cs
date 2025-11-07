@@ -145,6 +145,17 @@ public class VendingMachinesTests
         
         _vendingMachine.Screen.Should().Be("75$");
     }
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeUnaMonedaDeNickelUnaDeDimeUnaDeQuarter_Debe_MostrarEnPantalla40()
+    {
+        _vendingMachine.InsertCoin(new Nickel());
+        _vendingMachine.InsertCoin(new Dime());
+        
+        _vendingMachine.InsertCoin(new Quarter());
+
+        _vendingMachine.Screen.Should().Be("40$");
+    }
 }
 
 public record Quarter : Coin
