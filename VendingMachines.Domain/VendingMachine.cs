@@ -12,12 +12,12 @@ public class VendingMachine
     {
         if (coin is Penny)
         {
-            _coinReturn.Add(coin); 
+            _coinReturn.Add(coin);
             return;
         }
 
         _purse.Add(coin);
-        Screen = $"{_purse.CurrentAmount}$";
+        Screen = _purse.CurrentAmount + "$";
     }
 
     public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);
