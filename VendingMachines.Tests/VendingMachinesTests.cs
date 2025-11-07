@@ -11,9 +11,28 @@ public class VendingMachinesTests
 
         vendingMachine.Screen.Should().Be("Insert Coin");
     }
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeMonedaDePenny_Debe_ArrojaArgumentException()
+    {
+        var vendingMachine = new VendingMachine();
+
+        var action = () => vendingMachine.InsertCoin(new Penny());
+
+        action.Should().ThrowExactly<ArgumentException>().WithMessage("Solo monedas de Nickel, Dime y Quarter");
+    }
 }
 
 public class VendingMachine
 {
     public string Screen = "Insert Coin";
+
+    public void InsertCoin(Penny penny)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+public record Penny
+{
 }
