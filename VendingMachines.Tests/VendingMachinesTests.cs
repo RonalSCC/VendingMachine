@@ -29,7 +29,7 @@ public class VendingMachine
 
     public void InsertCoin(Penny penny)
     {
-        throw new NotImplementedException();
+        throw new ArgumentException("Solo monedas de Nickel, Dime y Quarter");
     }
 }
 
