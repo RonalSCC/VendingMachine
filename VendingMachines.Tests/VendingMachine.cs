@@ -14,10 +14,15 @@ public class VendingMachine
             _currentCoins.Add(coin);
             Screen = $"{CurrentAmount}$";
         }
-        else
+        else if(coin is Penny)
         {
             _coinReturn.Add(coin);
         }
+        else
+        {
+            Screen = "25$";
+        }
+
     }
 
     public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);

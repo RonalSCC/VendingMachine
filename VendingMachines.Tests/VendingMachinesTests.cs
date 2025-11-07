@@ -116,9 +116,17 @@ public class VendingMachinesTests
 
         _vendingMachine.Screen.Should().Be("30$");
     }
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeUnaMonedaDeQuarter_Debe_Mostrar25PesosEnPantalla()
+    {
+        _vendingMachine.InsertCoin(new Quarter());
+
+        _vendingMachine.Screen.Should().Be("25$");
+    }
 }
 
-public record Dime : Coin
+public record Quarter : Coin
 {
-    public override int Value => 10;
+    public override int Value => 25;
 }
