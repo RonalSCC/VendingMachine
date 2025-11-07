@@ -21,7 +21,21 @@ public class VendingMachinesTests
 
         vendingMachine.HasInCoinReturn(new Penny()).Should().BeTrue();
     }
- 
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeTresMonedasDePenny_NoDebe_HaberDosMonedasEnLaBandejaDeRetorno()
+    {
+        var vendingMachine = new VendingMachine();
+        
+        vendingMachine.InsertCoin(new Penny());
+        vendingMachine.InsertCoin(new Penny());
+        vendingMachine.InsertCoin(new Penny());
+
+        vendingMachine.HasInCoinReturn([
+            new Penny(),
+            new Penny(),
+        ]).Should().BeFalse();
+    }
 }
 
 public class VendingMachine
@@ -30,10 +44,9 @@ public class VendingMachine
 
     public void InsertCoin(Penny penny)
     {
-        throw new ArgumentException("Solo monedas de Nickel, Dime y Quarter");
     }
 
-    public bool HasInCoinReturn(Penny penny)
+    public bool HasInCoinReturn(params List<Penny> pennies)
     {
         return true;
     }
