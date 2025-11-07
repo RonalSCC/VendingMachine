@@ -85,6 +85,6 @@ public class VendingMachinesTests
         
         _vendingMachine.InsertCoin(new Nickel());
 
-        _vendingMachine.Screen = "15$";
+        _vendingMachine.Screen.Should().Be("15$");
     }
 }
