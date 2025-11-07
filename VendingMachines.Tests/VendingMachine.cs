@@ -3,10 +3,10 @@ namespace VendingMachines.Tests;
 public class VendingMachine
 {
     public string Screen = "Insert Coin";
-    private readonly List<Moneda> _pennies = []; 
-    public void InsertCoin(Moneda penny)
+    private readonly CoinReturn _coinReturn = new(); 
+    public void InsertCoin(Moneda moneda)
     {
-        if (penny is Nickel)
+        if (moneda is Nickel)
         {
             if (Screen == "5$")
                 Screen = "10$";
@@ -15,10 +15,18 @@ public class VendingMachine
         }
         else
         {
-            _pennies.Add(penny);
+            _coinReturn.Add(moneda);
         }
     }
 
-    public bool HasInCoinReturn(params List<Moneda> pennies)
-        => _pennies.SequenceEqual(pennies);
+    public bool HasInCoinReturn(params List<Moneda> monedas) => _coinReturn.HasInCoinReturn(monedas);
+}
+
+public class CoinReturn
+{
+    private readonly List<Moneda> _coins = [];
+
+    public void Add(Moneda moneda) => _coins.Add(moneda);
+    public bool HasInCoinReturn(params List<Moneda> monedas)
+        => _coins.SequenceEqual(monedas);
 }

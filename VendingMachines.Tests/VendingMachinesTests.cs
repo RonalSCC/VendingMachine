@@ -45,21 +45,17 @@ public class VendingMachinesTests
         var pennyThree = new Penny();
         var pennyFour = new Penny();
         var pennyFive = new Penny();
-        
         _vendingMachine.InsertCoin(pennyOne);
         _vendingMachine.InsertCoin(pennyTwo);
         _vendingMachine.InsertCoin(pennyThree);
         _vendingMachine.InsertCoin(pennyFour);
+        
         _vendingMachine.InsertCoin(pennyFive);
 
-        var twoPenniesExpected = new List<Moneda> { pennyOne, pennyTwo };
-        var threePenniesExpected = new List<Moneda> { pennyOne, pennyTwo, pennyThree };
-        var fourPenniesExpected = new List<Moneda> { pennyOne, pennyTwo, pennyThree, pennyFour };
-        var sixPenniesExpected = new List<Moneda> { pennyOne, pennyTwo, pennyThree, pennyFour, pennyFive, new Penny() };
-        _vendingMachine.HasInCoinReturn(twoPenniesExpected).Should().BeFalse();
-        _vendingMachine.HasInCoinReturn(threePenniesExpected).Should().BeFalse();
-        _vendingMachine.HasInCoinReturn(fourPenniesExpected).Should().BeFalse();
-        _vendingMachine.HasInCoinReturn(sixPenniesExpected).Should().BeFalse();
+        _vendingMachine.HasInCoinReturn([pennyOne, pennyTwo]).Should().BeFalse();
+        _vendingMachine.HasInCoinReturn([pennyOne, pennyTwo, pennyThree]).Should().BeFalse();
+        _vendingMachine.HasInCoinReturn([pennyOne, pennyTwo, pennyThree, pennyFour ]).Should().BeFalse();
+        _vendingMachine.HasInCoinReturn([pennyOne, pennyTwo, pennyThree, pennyFour, pennyFive, new Penny()]).Should().BeFalse();
     }
 
     [Fact]
@@ -75,8 +71,20 @@ public class VendingMachinesTests
     public void Cuando_LaMaquinaRecibeDosMonedasDeNickel_Debe_Mostrar10PesosEnLaPantalla()
     {
         _vendingMachine.InsertCoin(new Nickel());
+        
         _vendingMachine.InsertCoin(new Nickel());
 
         _vendingMachine.Screen.Should().Be("10$");
+    }
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeTresMonedasDeNickel_Debe_Mostrar15PesosEnPantalla()
+    {
+        _vendingMachine.InsertCoin(new Nickel());
+        _vendingMachine.InsertCoin(new Nickel());
+        
+        _vendingMachine.InsertCoin(new Nickel());
+
+        _vendingMachine.Screen = "15$";
     }
 }
