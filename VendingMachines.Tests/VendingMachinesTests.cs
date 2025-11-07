@@ -31,10 +31,9 @@ public class VendingMachinesTests
         vendingMachine.InsertCoin(new Penny());
         vendingMachine.InsertCoin(new Penny());
 
-        vendingMachine.HasInCoinReturn([
-            new Penny(),
-            new Penny(),
-        ]).Should().BeFalse();
+        List<Penny> penniesExpected = [new(),new()];
+        
+        vendingMachine.HasInCoinReturn(penniesExpected).Should().BeFalse();
     }
 }
 
