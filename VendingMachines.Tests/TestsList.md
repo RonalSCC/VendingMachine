@@ -2,7 +2,7 @@
 
 ## Tests
 
-* Cuando la maquina inicia debe decir "Insert Coin"
+* ✅Cuando la maquina inicia debe decir "Insert Coin"
 * Si ingresan moneda de Penny debe rechazarla
 * Si ingresan moneda de Nickel la pantalla debe decir "5$"
 * Si ingresan dos monedas de Nickel la pantalla debe decir "10$"

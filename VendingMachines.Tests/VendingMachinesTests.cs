@@ -15,5 +15,5 @@ public class VendingMachinesTests
 
 public class VendingMachine
 {
-    public string Screen = "";
+    public string Screen = "Insert Coin";
 }
