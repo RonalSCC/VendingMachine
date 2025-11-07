@@ -133,7 +133,17 @@ public class VendingMachinesTests
         _vendingMachine.InsertCoin(new Quarter());
         
         _vendingMachine.Screen.Should().Be("50$");
+    }
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeTresMonedasDeQuarter_Debe_Mostrar75EnPantalla()
+    {
+        _vendingMachine.InsertCoin(new Quarter());
+        _vendingMachine.InsertCoin(new Quarter());
         
+        _vendingMachine.InsertCoin(new Quarter());
+        
+        _vendingMachine.Screen.Should().Be("75$");
     }
 }
 
