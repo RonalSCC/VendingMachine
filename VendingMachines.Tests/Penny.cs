@@ -1,5 +1,6 @@
 namespace VendingMachines.Tests;
 
-public record Penny : Moneda
+public record Penny : Coin
 {
+    public override int Value => 1;
 }

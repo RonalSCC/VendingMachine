@@ -31,7 +31,7 @@ public class VendingMachinesTests
         _vendingMachine.InsertCoin(pennyTwo);
         _vendingMachine.InsertCoin(new Penny());
 
-        List<Moneda> penniesExpected = [pennyOne, pennyTwo];
+        List<Coin> penniesExpected = [pennyOne, pennyTwo];
 
         _vendingMachine.HasInCoinReturn(penniesExpected).Should().BeFalse();
     }

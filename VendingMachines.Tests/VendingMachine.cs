@@ -2,31 +2,23 @@ namespace VendingMachines.Tests;
 
 public class VendingMachine
 {
+    private readonly CoinReturn _coinReturn = new();
+    private readonly List<Coin> _currentCoins = [];
+    private int CurrentAmount => _currentCoins.Sum(coin => coin.Value);
     public string Screen = "Insert Coin";
-    private readonly CoinReturn _coinReturn = new(); 
-    public void InsertCoin(Moneda moneda)
+    
+    public void InsertCoin(Coin coin)
     {
-        if (moneda is Nickel)
+        if (coin is Nickel)
         {
-            if (Screen == "5$")
-                Screen = "10$";
-            else
-                Screen = "5$";
+            _currentCoins.Add(coin);
+            Screen = $"{CurrentAmount}$";
         }
         else
         {
-            _coinReturn.Add(moneda);
+            _coinReturn.Add(coin);
         }
     }
 
-    public bool HasInCoinReturn(params List<Moneda> monedas) => _coinReturn.HasInCoinReturn(monedas);
-}
-
-public class CoinReturn
-{
-    private readonly List<Moneda> _coins = [];
-
-    public void Add(Moneda moneda) => _coins.Add(moneda);
-    public bool HasInCoinReturn(params List<Moneda> monedas)
-        => _coins.SequenceEqual(monedas);
+    public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);
 }
