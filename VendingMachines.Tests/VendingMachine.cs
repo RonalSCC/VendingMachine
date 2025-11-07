@@ -16,7 +16,10 @@ public class VendingMachine
         }
         else if (coin is Dime)
         {
-            Screen = "10$";
+            if (Screen == "10$")
+                Screen = "20$";
+            else
+                Screen = "10$";
         }
         else
         {
