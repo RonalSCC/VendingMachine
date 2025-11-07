@@ -25,7 +25,7 @@ public class VendingMachinesTests
 
 public class VendingMachine
 {
-    public string Screen = "Insert Coin";
+    public readonly string Screen = "Insert Coin";
 
     public void InsertCoin(Penny penny)
     {
