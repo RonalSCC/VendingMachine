@@ -1,4 +1,4 @@
-namespace VendingMachines.Tests;
+namespace VendingMachines.Domain.Coins;
 
 public record Penny : Coin
 {

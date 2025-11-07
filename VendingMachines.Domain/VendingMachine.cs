@@ -1,11 +1,12 @@
-namespace VendingMachines.Tests;
+using VendingMachines.Domain.Coins;
+
+namespace VendingMachines.Domain;
 
 public class VendingMachine
 {
     private readonly CoinReturn _coinReturn = new();
-    private readonly List<Coin> _currentCoins = [];
-    private int CurrentAmount => _currentCoins.Sum(coin => coin.Value);
-    public string Screen = "Insert Coin";
+    private readonly Purse _purse = new();
+    public string Screen { get; private set; } = "Insert Coin";
 
     public void InsertCoin(Coin coin)
     {
@@ -15,8 +16,8 @@ public class VendingMachine
             return;
         }
 
-        _currentCoins.Add(coin);
-        Screen = $"{CurrentAmount}$";
+        _purse.Add(coin);
+        Screen = $"{_purse.CurrentAmount}$";
     }
 
     public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);

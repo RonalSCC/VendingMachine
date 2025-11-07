@@ -1,4 +1,6 @@
-namespace VendingMachines.Tests;
+using VendingMachines.Domain.Coins;
+
+namespace VendingMachines.Domain;
 
 public class CoinReturn
 {

@@ -1,10 +1,12 @@
 ﻿using AwesomeAssertions;
+using VendingMachines.Domain;
+using VendingMachines.Domain.Coins;
 
 namespace VendingMachines.Tests;
 
 public class VendingMachinesTests
 {
-    private VendingMachine _vendingMachine = new VendingMachine();
+    private readonly VendingMachine _vendingMachine = new();
 
     [Fact]
     public void Cuando_LaMaquinaInicia_Debe_DecirInsertCoin()
@@ -156,9 +158,4 @@ public class VendingMachinesTests
 
         _vendingMachine.Screen.Should().Be("40$");
     }
-}
-
-public record Quarter : Coin
-{
-    public override int Value => 25;
 }
