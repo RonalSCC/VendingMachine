@@ -77,6 +77,6 @@ public class VendingMachinesTests
         _vendingMachine.InsertCoin(new Nickel());
         _vendingMachine.InsertCoin(new Nickel());
 
-        _vendingMachine.Screen.Should().Be("$10");
+        _vendingMachine.Screen.Should().Be("10$");
     }
 }

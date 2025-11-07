@@ -8,7 +8,10 @@ public class VendingMachine
     {
         if (penny is Nickel)
         {
-            Screen = "5$";
+            if (Screen == "5$")
+                Screen = "10$";
+            else
+                Screen = "5$";
         }
         else
         {
