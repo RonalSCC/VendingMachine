@@ -34,7 +34,7 @@ public class VendingMachinesTests
         vendingMachine.InsertCoin(pennyTwo);
         vendingMachine.InsertCoin(new Penny());
 
-        List<Penny> penniesExpected = [pennyOne, pennyTwo];
+        List<Moneda> penniesExpected = [pennyOne, pennyTwo];
 
         vendingMachine.HasInCoinReturn(penniesExpected).Should().BeFalse();
     }
@@ -56,31 +56,50 @@ public class VendingMachinesTests
         vendingMachine.InsertCoin(pennyFour);
         vendingMachine.InsertCoin(pennyFive);
 
-        var twoPenniesExpected = new List<Penny> { pennyOne, pennyTwo };
-        var threePenniesExpected = new List<Penny> { pennyOne, pennyTwo, pennyThree };
-        var fourPenniesExpected = new List<Penny> { pennyOne, pennyTwo, pennyThree, pennyFour };
-        var sixPenniesExpected = new List<Penny> { pennyOne, pennyTwo, pennyThree, pennyFour, pennyFive, new() };
+        var twoPenniesExpected = new List<Moneda> { pennyOne, pennyTwo };
+        var threePenniesExpected = new List<Moneda> { pennyOne, pennyTwo, pennyThree };
+        var fourPenniesExpected = new List<Moneda> { pennyOne, pennyTwo, pennyThree, pennyFour };
+        var sixPenniesExpected = new List<Moneda> { pennyOne, pennyTwo, pennyThree, pennyFour, pennyFive, new Penny() };
 
         vendingMachine.HasInCoinReturn(twoPenniesExpected).Should().BeFalse();
         vendingMachine.HasInCoinReturn(threePenniesExpected).Should().BeFalse();
         vendingMachine.HasInCoinReturn(fourPenniesExpected).Should().BeFalse();
         vendingMachine.HasInCoinReturn(sixPenniesExpected).Should().BeFalse();
     }
+
+    [Fact]
+    public void Cuando_LaMaquinaRecibeUnMonedaDeNickel_Debe_Mostrar5PesosEnPantallaYNoDebeEstarEnLaBandejaDeRetorno()
+    {
+        var vendingMachine = new VendingMachine();
+        
+        vendingMachine.InsertCoin(new Nickel());
+
+        vendingMachine.Screen.Should().Be("5$");
+        vendingMachine.HasInCoinReturn([]);
+    }
+    
+}
+
+public abstract record Moneda;
+public record Nickel : Moneda
+{
 }
 
 public class VendingMachine
 {
-    public readonly string Screen = "Insert Coin";
-    private readonly List<Penny> _pennies = []; 
-    public void InsertCoin(Penny penny)
+    public string Screen = "Insert Coin";
+    private readonly List<Moneda> _pennies = []; 
+    public void InsertCoin(Moneda penny)
     {
+        // if (penny is Nickel)
+        //     Screen = "5$";
         _pennies.Add(penny);
     }
 
-    public bool HasInCoinReturn(params List<Penny> pennies)
+    public bool HasInCoinReturn(params List<Moneda> pennies)
         => _pennies.SequenceEqual(pennies);
 }
 
-public record Penny
+public record Penny : Moneda
 {
 }
