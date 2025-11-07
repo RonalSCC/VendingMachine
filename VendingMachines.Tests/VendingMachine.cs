@@ -9,17 +9,10 @@ public class VendingMachine
     
     public void InsertCoin(Coin coin)
     {
-        if (coin is Nickel)
+        if (coin is Nickel or Dime)
         {
             _currentCoins.Add(coin);
             Screen = $"{CurrentAmount}$";
-        }
-        else if (coin is Dime)
-        {
-            if (Screen == "10$")
-                Screen = "20$";
-            else
-                Screen = "10$";
         }
         else
         {
