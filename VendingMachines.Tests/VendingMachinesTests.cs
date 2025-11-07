@@ -17,21 +17,24 @@ public class VendingMachinesTests
     {
         var vendingMachine = new VendingMachine();
 
-        vendingMachine.InsertCoin(new Penny());
+        var penny = new Penny();
+        vendingMachine.InsertCoin(penny);
 
-        vendingMachine.HasInCoinReturn(new Penny()).Should().BeTrue();
+        vendingMachine.HasInCoinReturn(penny).Should().BeTrue();
     }
 
     [Fact]
     public void Cuando_LaMaquinaRecibeTresMonedasDePenny_NoDebe_HaberDosMonedasEnLaBandejaDeRetorno()
     {
         var vendingMachine = new VendingMachine();
+        var pennyOne = new Penny();
+        var pennyTwo = new Penny();
+        
+        vendingMachine.InsertCoin(pennyOne);
+        vendingMachine.InsertCoin(pennyTwo);
+        vendingMachine.InsertCoin(new Penny());
 
-        vendingMachine.InsertCoin(new Penny());
-        vendingMachine.InsertCoin(new Penny());
-        vendingMachine.InsertCoin(new Penny());
-
-        List<Penny> penniesExpected = [new(), new()];
+        List<Penny> penniesExpected = [pennyOne, pennyTwo];
 
         vendingMachine.HasInCoinReturn(penniesExpected).Should().BeFalse();
     }
@@ -41,17 +44,22 @@ public class VendingMachinesTests
         Cuando_LaMaquinaRecibeCincoMonedasDePenny_NoDebe_HaberUnaCantidadDiferenteDeMonedasEnLaBandejaDeRetorno()
     {
         var vendingMachine = new VendingMachine();
+        var pennyOne = new Penny();
+        var pennyTwo = new Penny();
+        var pennyThree = new Penny();
+        var pennyFour = new Penny();
+        var pennyFive = new Penny();
         
-        vendingMachine.InsertCoin(new Penny());
-        vendingMachine.InsertCoin(new Penny());
-        vendingMachine.InsertCoin(new Penny());
-        vendingMachine.InsertCoin(new Penny());
-        vendingMachine.InsertCoin(new Penny());
+        vendingMachine.InsertCoin(pennyOne);
+        vendingMachine.InsertCoin(pennyTwo);
+        vendingMachine.InsertCoin(pennyThree);
+        vendingMachine.InsertCoin(pennyFour);
+        vendingMachine.InsertCoin(pennyFive);
 
-        var twoPenniesExpected = new List<Penny> { new(), new() };
-        var threePenniesExpected = new List<Penny> { new(), new(), new() };
-        var fourPenniesExpected = new List<Penny> { new(), new(), new(), new() };
-        var sixPenniesExpected = new List<Penny> { new(), new(), new(), new(), new(), new() };
+        var twoPenniesExpected = new List<Penny> { pennyOne, pennyTwo };
+        var threePenniesExpected = new List<Penny> { pennyOne, pennyTwo, pennyThree };
+        var fourPenniesExpected = new List<Penny> { pennyOne, pennyTwo, pennyThree, pennyFour };
+        var sixPenniesExpected = new List<Penny> { pennyOne, pennyTwo, pennyThree, pennyFour, pennyFive, new() };
 
         vendingMachine.HasInCoinReturn(twoPenniesExpected).Should().BeFalse();
         vendingMachine.HasInCoinReturn(threePenniesExpected).Should().BeFalse();
@@ -63,17 +71,14 @@ public class VendingMachinesTests
 public class VendingMachine
 {
     public readonly string Screen = "Insert Coin";
-
+    private readonly List<Penny> _pennies = []; 
     public void InsertCoin(Penny penny)
     {
+        _pennies.Add(penny);
     }
 
     public bool HasInCoinReturn(params List<Penny> pennies)
-    {
-        if (pennies.Count == 2)
-            return false;
-        return true;
-    }
+        => _pennies.SequenceEqual(pennies);
 }
 
 public record Penny
