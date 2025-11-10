@@ -26,7 +26,7 @@ public class VendingMachine
     {
         if (product is Chips)
         {
-            if (_purse.CurrentAmount == 0)
+            if (_purse.CurrentAmount < 50)
                 Screen = "PRICE 0,50 US$";
             else
                 Screen = "THANK YOU";
@@ -40,7 +40,7 @@ public class VendingMachine
         }
         else
         {
-            if(_purse.CurrentAmount < 96)
+            if(_purse.CurrentAmount < 100)
                 Screen = "PRICE 1,00 US$";
             else
                 Screen = "THANK YOU";
