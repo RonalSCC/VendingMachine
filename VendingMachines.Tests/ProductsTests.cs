@@ -93,6 +93,19 @@ public class ProductsTests
     }
 
     [Fact]
+    public void Cuando_SeleccionenCaramelosYElSaldoSea_0_60_Debe_MostrarPRICE_0_65US()
+    {
+        var vendingMachine = new VendingMachine();
+        vendingMachine.InsertCoin(new Quarter());
+        vendingMachine.InsertCoin(new Quarter());
+        vendingMachine.InsertCoin(new Dime());
+        
+        vendingMachine.SelectProduct(new Candy());
+
+        vendingMachine.Screen.Should().Be("PRICE 0,65 US$");
+    }
+
+    [Fact]
     public void Cuando_SeleccionenCaramelosYElSaldoSeaIgualAlPrecioDelProducto_Debe_MostrarTHANK_YOU()
     {
         var vendingMachine = new VendingMachine();
@@ -105,5 +118,4 @@ public class ProductsTests
 
         vendingMachine.Screen.Should().Be("THANK YOU");
     }
-    
 }
