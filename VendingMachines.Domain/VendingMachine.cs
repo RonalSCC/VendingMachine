@@ -27,6 +27,7 @@ public class VendingMachine(ITimerVm timer)
     {
         if (_purse.IsThereEnoughMoney(product.Value))
         {
+            _purse.SubtractFromTheBalance(product.Value);
             Screen = "THANK YOU";
         }
         else
@@ -36,8 +37,10 @@ public class VendingMachine(ITimerVm timer)
         
         timer.Schedule(TimeSpan.FromSeconds(5), () =>
         {
-            if (_purse.CurrentAmount == 1.5)
+            if (_purse.CurrentAmount == 0.5)
                 Screen = "0,50$";
+            else if (_purse.CurrentAmount == 1)
+                Screen = "1,00$";
             else
                 Screen = "INSERT COIN";
         });

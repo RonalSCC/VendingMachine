@@ -157,4 +157,18 @@ public class ProductsTests
         timer.Advance(TimeSpan.FromSeconds(5));
         vendingMachine.Screen.Should().Be("0,50$");
     }
+
+    [Fact]
+    public void Cuando_SeleccionanChipsYElSaldoEs_1_50_DebeMostrarEnPantallaTHANK_YOU_Y5SegundosDespues_1_00()
+    {
+        var (vendingMachine, timer) = new VendingMachineTestBuilder()
+            .WithQuarters(6)
+            .BuildWithTimer();
+        
+        vendingMachine.SelectProduct(new Chips());
+
+        vendingMachine.Screen.Should().Be("THANK YOU");
+        timer.Advance(TimeSpan.FromSeconds(5));
+        vendingMachine.Screen.Should().Be("1,00$");
+    }
 }
