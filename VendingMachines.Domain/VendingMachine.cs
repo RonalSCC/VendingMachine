@@ -18,36 +18,18 @@ public class VendingMachine(ITimerVm timer)
         }
 
         _purse.Add(coin);
-        Screen = _purse.CurrentAmount + "$";
+        Screen = _purse.CurrentAmount.ToString("N2") + "$";
     }
 
     public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);
 
     public void SelectProduct(Product product)
     {
-        if (product is Chips)
-        {
-            if (_purse.CurrentAmount < 50)
-                Screen = "PRICE 0,50 US$";
-            else
-                Screen = "THANK YOU";
+        if(_purse.CurrentAmount < product.Value)
+            Screen = $"PRICE {product.Value.ToString("N2")} US$";
+        else 
+            Screen = "THANK YOU";
             
-        }
-        else if (product is Candy)
-        {
-            if (_purse.CurrentAmount < 65)
-                Screen = "PRICE 0,65 US$";
-            else
-                Screen = "THANK YOU";
-        }
-        else
-        {
-            if(_purse.CurrentAmount < 100)
-                Screen = "PRICE 1,00 US$";
-            else
-                Screen = "THANK YOU";
-            
-        }
         timer.Schedule(TimeSpan.FromSeconds(5), () => { Screen = "INSERT COIN";});
         
     }

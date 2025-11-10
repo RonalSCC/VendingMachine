@@ -2,5 +2,5 @@ namespace VendingMachines.Domain.Coins;
 
 public abstract record Coin
 {
-    public abstract int Value { get; }
+    public abstract double Value { get; }
 };

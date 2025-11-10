@@ -1,3 +1,6 @@
 namespace VendingMachines.Domain.Products;
 
-public record Product;
+public abstract record Product
+{
+    public abstract double Value { get; }
+};
