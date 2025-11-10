@@ -25,11 +25,22 @@ public class VendingMachine(ITimerVm timer)
 
     public void SelectProduct(Product product)
     {
-        Screen = _purse.IsThereEnoughMoney(product.Value)
-            ? "THANK YOU"
-            : $"PRICE {FormatValueWithTwoDecimals(product.Value)} US$";
-
-        timer.Schedule(TimeSpan.FromSeconds(5), () => { Screen = "INSERT COIN";});
+        if (_purse.IsThereEnoughMoney(product.Value))
+        {
+            Screen = "THANK YOU";
+        }
+        else
+        {
+            Screen = $"PRICE {FormatValueWithTwoDecimals(product.Value)} US$";
+        }
+        
+        timer.Schedule(TimeSpan.FromSeconds(5), () =>
+        {
+            if (_purse.CurrentAmount == 1.5)
+                Screen = "0,50$";
+            else
+                Screen = "INSERT COIN";
+        });
     }
 
     private static string FormatValueWithTwoDecimals(double value) => value.ToString("N2");

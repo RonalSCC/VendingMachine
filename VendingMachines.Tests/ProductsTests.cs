@@ -143,4 +143,18 @@ public class ProductsTests
         timerFake.Advance(TimeSpan.FromSeconds(1));
         vendingMachine.Screen.Should().Be("INSERT COIN");
     }
+
+    [Fact]
+    public void Cuando_SeleccionenColaYElSaldoSea_1_50_Debe_MostrarEnPantallaTHANK_YOUyDespuesDe5Segundos_0_50()
+    {
+        var (vendingMachine, timer) = new VendingMachineTestBuilder()
+            .WithQuarters(6)
+            .BuildWithTimer();
+        
+        vendingMachine.SelectProduct(new Cola());
+
+        vendingMachine.Screen.Should().Be("THANK YOU");
+        timer.Advance(TimeSpan.FromSeconds(5));
+        vendingMachine.Screen.Should().Be("0,50$");
+    }
 }
