@@ -33,7 +33,10 @@ public class VendingMachine
         }
         else if (product is Candy)
         {
-            Screen = "PRICE 0,65 US$";
+            if (_purse.CurrentAmount == 0)
+                Screen = "PRICE 0,65 US$";
+            else
+                Screen = "THANK YOU";
         }
         else
         {
