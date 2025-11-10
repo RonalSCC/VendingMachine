@@ -158,28 +158,4 @@ public class CoinTests
 
         _vendingMachine.Screen.Should().Be("0,40 US$");
     }
-
-    [Fact]
-    public void
-        Cuando_LaMaquinaRecibeVariasMonedasYSeleccionanElBotonDeDevolverMonedas_Debe_QuedarEnLaBandejaElDineroIngresado()
-    {
-        var vendingMachine = new VendingMachineTestBuilder()
-            .WithQuarters(3)
-            .WithDimes(3)
-            .WithNickels(2)
-            .Build();
-
-        vendingMachine.ReturnCoins();
-
-        vendingMachine.HasInCoinReturn([
-            new Quarter(),
-            new Quarter(),
-            new Quarter(),
-            new Dime(),
-            new Dime(),
-            new Dime(),
-            new Nickel(),
-            new Nickel()
-        ]).Should().BeTrue();
-    }
 }

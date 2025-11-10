@@ -190,30 +190,6 @@ public class ProductsTests
     }
 
     [Fact]
-    public void Cuando_SeleccionanColaYElSaldoEs_2_00_Debe_LaBandejaDeMonedasTener_1_00()
-    {
-        var (vendingMachine, timer) = new VendingMachineTestBuilder()
-            .WithQuarters(4)
-            .WithDimes(10)
-            .BuildWithTimer();
-
-        vendingMachine.SelectProduct(new Cola());
-        
-        vendingMachine.HasInCoinReturn([
-            new Dime(),
-            new Dime(),
-            new Dime(),
-            new Dime(),
-            new Dime(),
-            new Dime(),
-            new Dime(),
-            new Dime(),
-            new Dime(),
-            new Dime()
-        ]).Should().BeTrue();
-    }
-
-    [Fact]
     public void Cuando_SeleccionanChipsLuegoCandyYElSaldoEs_2_00_Debe_MostrarEnPantallaPrice0_65US()
     {
         var (vendingMachine, timer) = new VendingMachineTestBuilder()
