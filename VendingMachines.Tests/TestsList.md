@@ -30,3 +30,6 @@
 
 ## Dar cambio
 * ✅Si seleccionan cualquier producto y cuesta menos del saldo, el restante debe quedar en la bandeja de devolución de monedas.
+
+## Devolver monedas
+* Si ingresan dinero y devuelven las monedas debe quedar en la bandeja el dinero que se ingresó 

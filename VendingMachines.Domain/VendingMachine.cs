@@ -52,4 +52,18 @@ public class VendingMachine(ITimerVendingMachine timer)
     }
 
     private static string FormatValueWithTwoDecimals(decimal value) => value.ToString("N2") + " US$";
+
+    public void ReturnCoins()
+    {
+        _coinReturn.AddRange([
+            new Quarter(),
+            new Quarter(),
+            new Quarter(),
+            new Dime(),
+            new Dime(),
+            new Dime(),
+            new Nickel(),
+            new Nickel()
+        ]);
+    }
 }
