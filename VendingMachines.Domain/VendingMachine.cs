@@ -1,8 +1,9 @@
 using VendingMachines.Domain.Coins;
+using VendingMachines.Domain.Products;
 
 namespace VendingMachines.Domain;
 
-public class VendingMachine
+public class VendingMachine(ITimerVm timer)
 {
     private readonly CoinReturn _coinReturn = new();
     private readonly Purse _purse = new();
@@ -44,7 +45,9 @@ public class VendingMachine
                 Screen = "PRICE 1,00 US$";
             else
                 Screen = "THANK YOU";
-        }
             
+            timer.Schedule(TimeSpan.FromSeconds(5), () => { Screen = "INSERT COIN";});
+        }
+        
     }
 }

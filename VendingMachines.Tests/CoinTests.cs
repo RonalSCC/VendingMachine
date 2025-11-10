@@ -6,7 +6,7 @@ namespace VendingMachines.Tests;
 
 public class CoinTests
 {
-    private readonly VendingMachine _vendingMachine = new();
+    private readonly VendingMachine _vendingMachine = new(new TimerFake());
 
     [Fact]
     public void Cuando_LaMaquinaInicia_Debe_DecirInsertCoin()

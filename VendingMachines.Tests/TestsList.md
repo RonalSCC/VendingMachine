@@ -26,4 +26,4 @@
 * Si seleccionan cola y sobra dinero la maquina mostrará "Thank you" y después de 5 segundos mostrará el saldo restante
 * Si seleccionan chips y sobra dinero la maquina mostrará "Thank you" y después de 5 segundos mostrará el saldo restante
 * Si seleccionan caramelos y sobra dinero la maquina mostrará "Thank you" y después de 5 segundos mostrará el saldo restante
-* Si seleccionan cualquier producto y el saldo igual al del producto debe mostrar "Thank You" y después de 5 segundos "Insert Coin", la maquina debe reestrablecer el saldo a 0
+* ⊖ Si seleccionan cualquier producto y el saldo igual al del producto debe mostrar "Thank You" y después de 5 segundos "Insert Coin", la maquina debe reestrablecer el saldo a 0
