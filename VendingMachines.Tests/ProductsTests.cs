@@ -17,6 +17,23 @@ public class ProductsTests
     }
 
     [Fact]
+    public void Cuando_SeleccionenColaYElSaldoSea0_95_Debe_MostrarPRICE_1_00US()
+    {
+        var vendingMachine = new VendingMachine();
+        vendingMachine.InsertCoin(new Quarter());
+        vendingMachine.InsertCoin(new Quarter());
+        vendingMachine.InsertCoin(new Dime());
+        vendingMachine.InsertCoin(new Dime());
+        vendingMachine.InsertCoin(new Dime());
+        vendingMachine.InsertCoin(new Dime());
+        vendingMachine.InsertCoin(new Nickel());
+
+        vendingMachine.SelectProduct(new Cola());
+
+        vendingMachine.Screen.Should().Be("PRICE 1,00 US$");
+    }
+    
+    [Fact]
     public void Cuando_SeleccionenColaYElSaldoSeaIgualAlPrecioDelProducto_Debe_MostrarThankYou()
     {
         var vendingMachine = new VendingMachine();
@@ -74,6 +91,6 @@ public class ProductsTests
         vendingMachine.SelectProduct(new Candy());
 
         vendingMachine.Screen.Should().Be("THANK YOU");
-
     }
+    
 }
