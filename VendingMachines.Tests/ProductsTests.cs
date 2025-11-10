@@ -1,4 +1,5 @@
 using AwesomeAssertions;
+using VendingMachines.Domain.Coins;
 using VendingMachines.Domain.Products;
 
 namespace VendingMachines.Tests;
@@ -145,7 +146,7 @@ public class ProductsTests
     }
 
     [Fact]
-    public void Cuando_SeleccionenColaYElSaldoSea_1_50_Debe_MostrarEnPantallaTHANK_YOUyDespuesDe5Segundos_0_50US()
+    public void Cuando_SeleccionenColaYElSaldoSea_1_50_Debe_MostrarEnPantallaTHANK_YOUyDespuesDe5Segundos_INSERT_COIN()
     {
         var (vendingMachine, timer) = new VendingMachineTestBuilder()
             .WithQuarters(6)
@@ -155,11 +156,11 @@ public class ProductsTests
 
         vendingMachine.Screen.Should().Be("THANK YOU");
         timer.Advance(TimeSpan.FromSeconds(5));
-        vendingMachine.Screen.Should().Be("0,50 US$");
+        vendingMachine.Screen.Should().Be("INSERT COIN");
     }
 
     [Fact]
-    public void Cuando_SeleccionanChipsYElSaldoEs_1_50_DebeMostrarEnPantallaTHANK_YOU_Y5SegundosDespues_1_00US()
+    public void Cuando_SeleccionanChipsYElSaldoEs_1_50_DebeMostrarEnPantallaTHANK_YOU_Y5SegundosDespues_INSERT_COIN()
     {
         var (vendingMachine, timer) = new VendingMachineTestBuilder()
             .WithQuarters(6)
@@ -169,11 +170,11 @@ public class ProductsTests
 
         vendingMachine.Screen.Should().Be("THANK YOU");
         timer.Advance(TimeSpan.FromSeconds(5));
-        vendingMachine.Screen.Should().Be("1,00 US$");
+        vendingMachine.Screen.Should().Be("INSERT COIN");
     }
 
     [Fact]
-    public void Cuando_SeleccionanCaramelosYElSaldoEs_1_00_DebeMostrarEnPantallaTHANK_YOU_Y5SegundosDespues_0_35US()
+    public void Cuando_SeleccionanCaramelosYElSaldoEs_1_00_DebeMostrarEnPantallaTHANK_YOU_Y5SegundosDespues_INSERT_COIN()
     {
         var (vendingMachine, timer) = new VendingMachineTestBuilder()
             .WithQuarters(2)
@@ -185,6 +186,46 @@ public class ProductsTests
 
         vendingMachine.Screen.Should().Be("THANK YOU");
         timer.Advance(TimeSpan.FromSeconds(5));
-        vendingMachine.Screen.Should().Be("0,35 US$");
+        vendingMachine.Screen.Should().Be("INSERT COIN");
+    }
+
+    [Fact]
+    public void Cuando_SeleccionanColaYElSaldoEs_2_00_Debe_LaBandejaDeMonedasTener_1_00()
+    {
+        var (vendingMachine, timer) = new VendingMachineTestBuilder()
+            .WithQuarters(4)
+            .WithDimes(10)
+            .BuildWithTimer();
+
+        vendingMachine.SelectProduct(new Cola());
+        
+        vendingMachine.HasInCoinReturn([
+            new Dime(),
+            new Dime(),
+            new Dime(),
+            new Dime(),
+            new Dime(),
+            new Dime(),
+            new Dime(),
+            new Dime(),
+            new Dime(),
+            new Dime()
+        ]).Should().BeTrue();
+    }
+
+    [Fact]
+    public void Cuando_SeleccionanChipsLuegoCandyYElSaldoEs_2_00_Debe_MostrarEnPantallaPrice0_65US()
+    {
+        var (vendingMachine, timer) = new VendingMachineTestBuilder()
+            .WithQuarters(4)
+            .WithDimes(8)
+            .WithNickels(4)
+            .BuildWithTimer();
+        vendingMachine.SelectProduct(new Chips());
+        timer.Advance(TimeSpan.FromSeconds(5));
+        
+        vendingMachine.SelectProduct(new Candy());
+        
+        vendingMachine.Screen.Should().Be("PRICE 0,65 US$");
     }
 }

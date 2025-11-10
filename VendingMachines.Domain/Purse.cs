@@ -9,7 +9,6 @@ public class Purse
 
     public void Add(Coin coin) => _currentCoins.Add(coin);
     public bool IsThereEnoughMoney(decimal productValue) => CurrentAmount >= productValue;
-
     public void SubtractFromTheBalance(decimal productValue)
     {
         var profitCoins = new List<Coin>();
@@ -23,4 +22,7 @@ public class Purse
             }
         }
     }
+
+    public IReadOnlyList<Coin> GetCurrentCoins() => _currentCoins.AsReadOnly();
+    public void Clear() => _currentCoins.Clear();
 }

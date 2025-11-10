@@ -1,9 +1,10 @@
 using VendingMachines.Domain.Coins;
 using VendingMachines.Domain.Products;
+using VendingMachines.Domain.Timer;
 
 namespace VendingMachines.Domain;
 
-public class VendingMachine(ITimerVm timer)
+public class VendingMachine(ITimerVendingMachine timer)
 {
     private readonly CoinReturn _coinReturn = new();
     private readonly Purse _purse = new();
@@ -28,6 +29,8 @@ public class VendingMachine(ITimerVm timer)
         if (_purse.IsThereEnoughMoney(product.Value))
         {
             _purse.SubtractFromTheBalance(product.Value);
+            _coinReturn.AddRange(_purse.GetCurrentCoins());
+            timer.Schedule(TimeSpan.FromSeconds(5), () => _purse.Clear());
             Screen = "THANK YOU";
         }
         else
@@ -42,7 +45,9 @@ public class VendingMachine(ITimerVm timer)
     {
         timer.Schedule(TimeSpan.FromSeconds(5), () =>
         {
-            Screen = _purse.CurrentAmount > 0 ? FormatValueWithTwoDecimals(_purse.CurrentAmount) : "INSERT COIN";
+            Screen = _purse.CurrentAmount > 0 
+                ? FormatValueWithTwoDecimals(_purse.CurrentAmount) 
+                : "INSERT COIN";
         });
     }
 

@@ -1,8 +1,9 @@
 using VendingMachines.Domain;
+using VendingMachines.Domain.Timer;
 
 namespace VendingMachines.Tests;
 
-public class TimerFake : ITimerVm
+public class TimerFake : ITimerVendingMachine
 {
     private List<(TimeSpan delay, Action action)> _scheduledActions = [];
     private TimeSpan _now = TimeSpan.Zero;
@@ -17,17 +18,20 @@ public class TimerFake : ITimerVm
         
         while (true)
         {
-            var next = _scheduledActions
+            var nexts = _scheduledActions
                 .Where(x => x.delay > _now && x.delay <= target)
                 .OrderBy(x => x.delay)
-                .FirstOrDefault();
+                .ToList();
 
-            if (next.action == null)
+            if(nexts.Count == 0)
                 break;
-
-            _now = next.delay;
-            next.action();
-            _scheduledActions.Remove(next);
+            
+            foreach (var next in nexts)
+            {
+                _now = next.delay;
+                next.action();
+                _scheduledActions.Remove(next);
+            }
         }
 
         _now = target;
