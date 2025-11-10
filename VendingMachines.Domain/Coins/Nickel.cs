@@ -2,5 +2,5 @@ namespace VendingMachines.Domain.Coins;
 
 public record Nickel : Coin
 {
-    public override double Value => 0.05;
+    public override decimal Value => new(0.05);
 }

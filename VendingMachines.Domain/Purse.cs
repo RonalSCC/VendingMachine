@@ -4,26 +4,23 @@ namespace VendingMachines.Domain;
 
 public class Purse
 {
-    private List<Coin> _currentCoins = [];
-    public double CurrentAmount => _currentCoins.Sum(coin => coin.Value);
+    private readonly List<Coin> _currentCoins = [];
+    public decimal CurrentAmount => _currentCoins.Sum(coin => coin.Value);
 
     public void Add(Coin coin) => _currentCoins.Add(coin);
-    public bool IsThereEnoughMoney(double productValue) => CurrentAmount >= productValue;
+    public bool IsThereEnoughMoney(decimal productValue) => CurrentAmount >= productValue;
 
-    public void SubtractFromTheBalance(double productValue)
+    public void SubtractFromTheBalance(decimal productValue)
     {
         var profitCoins = new List<Coin>();
-        foreach (var coin in _currentCoins.OrderByDescending(coin => coin.Value))
+        foreach (var coin in _currentCoins.OrderByDescending(coin => coin.Value).ToList())
         {
-            var amount = profitCoins.Sum(coin => coin.Value);
-
-            if (productValue > amount)
+            var amount = profitCoins.Sum(profitCoin => profitCoin.Value) + coin.Value;
+            if (productValue >= amount)
             {
                 profitCoins.Add(coin);
                 _currentCoins.Remove(coin);
             }
-            else
-                break; 
         }
     }
 }

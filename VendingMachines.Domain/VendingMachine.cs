@@ -7,7 +7,7 @@ public class VendingMachine(ITimerVm timer)
 {
     private readonly CoinReturn _coinReturn = new();
     private readonly Purse _purse = new();
-    public string Screen { get; private set; } = "Insert Coin";
+    public string Screen { get; private set; } = "INSERT COIN";
 
     public void InsertCoin(Coin coin)
     {
@@ -18,7 +18,7 @@ public class VendingMachine(ITimerVm timer)
         }
 
         _purse.Add(coin);
-        Screen = FormatValueWithTwoDecimals(_purse.CurrentAmount) + "$";
+        Screen = FormatValueWithTwoDecimals(_purse.CurrentAmount);
     }
 
     public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);
@@ -32,19 +32,19 @@ public class VendingMachine(ITimerVm timer)
         }
         else
         {
-            Screen = $"PRICE {FormatValueWithTwoDecimals(product.Value)} US$";
+            Screen = $"PRICE {FormatValueWithTwoDecimals(product.Value)}";
         }
-        
+
+        NormalizeScreenAfterFiveSeconds();
+    }
+
+    private void NormalizeScreenAfterFiveSeconds()
+    {
         timer.Schedule(TimeSpan.FromSeconds(5), () =>
         {
-            if (_purse.CurrentAmount == 0.5)
-                Screen = "0,50$";
-            else if (_purse.CurrentAmount == 1)
-                Screen = "1,00$";
-            else
-                Screen = "INSERT COIN";
+            Screen = _purse.CurrentAmount > 0 ? FormatValueWithTwoDecimals(_purse.CurrentAmount) : "INSERT COIN";
         });
     }
 
-    private static string FormatValueWithTwoDecimals(double value) => value.ToString("N2");
+    private static string FormatValueWithTwoDecimals(decimal value) => value.ToString("N2") + " US$";
 }

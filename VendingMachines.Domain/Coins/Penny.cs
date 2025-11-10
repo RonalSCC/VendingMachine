@@ -2,5 +2,5 @@ namespace VendingMachines.Domain.Coins;
 
 public record Penny : Coin
 {
-    public override double Value => 0.01;
+    public override decimal Value => new(0.01);
 }

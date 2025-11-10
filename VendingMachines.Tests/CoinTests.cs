@@ -11,7 +11,7 @@ public class CoinTests
     [Fact]
     public void Cuando_LaMaquinaInicia_Debe_DecirInsertCoin()
     {
-        _vendingMachine.Screen.Should().Be("Insert Coin");
+        _vendingMachine.Screen.Should().Be("INSERT COIN");
     }
 
     [Fact]
@@ -65,7 +65,7 @@ public class CoinTests
     {
         _vendingMachine.InsertCoin(new Nickel());
 
-        _vendingMachine.Screen.Should().Be("0,05$");
+        _vendingMachine.Screen.Should().Be("0,05 US$");
         _vendingMachine.HasInCoinReturn([]).Should().BeTrue();
     }
 
@@ -76,7 +76,7 @@ public class CoinTests
         
         _vendingMachine.InsertCoin(new Nickel());
 
-        _vendingMachine.Screen.Should().Be("0,10$");
+        _vendingMachine.Screen.Should().Be("0,10 US$");
     }
 
     [Fact]
@@ -87,7 +87,7 @@ public class CoinTests
         
         _vendingMachine.InsertCoin(new Nickel());
 
-        _vendingMachine.Screen.Should().Be("0,15$");
+        _vendingMachine.Screen.Should().Be("0,15 US$");
     }
 
     [Fact]
@@ -95,7 +95,7 @@ public class CoinTests
     {
         _vendingMachine.InsertCoin(new Dime());
 
-        _vendingMachine.Screen.Should().Be("0,10$");
+        _vendingMachine.Screen.Should().Be("0,10 US$");
     }
 
     [Fact]
@@ -105,7 +105,7 @@ public class CoinTests
         
         _vendingMachine.InsertCoin(new Dime());
 
-        _vendingMachine.Screen.Should().Be("0,20$");
+        _vendingMachine.Screen.Should().Be("0,20 US$");
     }
 
     [Fact]
@@ -116,7 +116,7 @@ public class CoinTests
         
         _vendingMachine.InsertCoin(new Dime());
 
-        _vendingMachine.Screen.Should().Be("0,30$");
+        _vendingMachine.Screen.Should().Be("0,30 US$");
     }
 
     [Fact]
@@ -124,7 +124,7 @@ public class CoinTests
     {
         _vendingMachine.InsertCoin(new Quarter());
 
-        _vendingMachine.Screen.Should().Be("0,25$");
+        _vendingMachine.Screen.Should().Be("0,25 US$");
     }
 
     [Fact]
@@ -134,7 +134,7 @@ public class CoinTests
         
         _vendingMachine.InsertCoin(new Quarter());
         
-        _vendingMachine.Screen.Should().Be("0,50$");
+        _vendingMachine.Screen.Should().Be("0,50 US$");
     }
 
     [Fact]
@@ -145,7 +145,7 @@ public class CoinTests
         
         _vendingMachine.InsertCoin(new Quarter());
         
-        _vendingMachine.Screen.Should().Be("0,75$");
+        _vendingMachine.Screen.Should().Be("0,75 US$");
     }
 
     [Fact]
@@ -156,6 +156,6 @@ public class CoinTests
         
         _vendingMachine.InsertCoin(new Quarter());
 
-        _vendingMachine.Screen.Should().Be("0,40$");
+        _vendingMachine.Screen.Should().Be("0,40 US$");
     }
 }

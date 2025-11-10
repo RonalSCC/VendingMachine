@@ -145,7 +145,7 @@ public class ProductsTests
     }
 
     [Fact]
-    public void Cuando_SeleccionenColaYElSaldoSea_1_50_Debe_MostrarEnPantallaTHANK_YOUyDespuesDe5Segundos_0_50()
+    public void Cuando_SeleccionenColaYElSaldoSea_1_50_Debe_MostrarEnPantallaTHANK_YOUyDespuesDe5Segundos_0_50US()
     {
         var (vendingMachine, timer) = new VendingMachineTestBuilder()
             .WithQuarters(6)
@@ -155,11 +155,11 @@ public class ProductsTests
 
         vendingMachine.Screen.Should().Be("THANK YOU");
         timer.Advance(TimeSpan.FromSeconds(5));
-        vendingMachine.Screen.Should().Be("0,50$");
+        vendingMachine.Screen.Should().Be("0,50 US$");
     }
 
     [Fact]
-    public void Cuando_SeleccionanChipsYElSaldoEs_1_50_DebeMostrarEnPantallaTHANK_YOU_Y5SegundosDespues_1_00()
+    public void Cuando_SeleccionanChipsYElSaldoEs_1_50_DebeMostrarEnPantallaTHANK_YOU_Y5SegundosDespues_1_00US()
     {
         var (vendingMachine, timer) = new VendingMachineTestBuilder()
             .WithQuarters(6)
@@ -169,6 +169,22 @@ public class ProductsTests
 
         vendingMachine.Screen.Should().Be("THANK YOU");
         timer.Advance(TimeSpan.FromSeconds(5));
-        vendingMachine.Screen.Should().Be("1,00$");
+        vendingMachine.Screen.Should().Be("1,00 US$");
+    }
+
+    [Fact]
+    public void Cuando_SeleccionanCaramelosYElSaldoEs_1_00_DebeMostrarEnPantallaTHANK_YOU_Y5SegundosDespues_0_35US()
+    {
+        var (vendingMachine, timer) = new VendingMachineTestBuilder()
+            .WithQuarters(2)
+            .WithDimes(3)
+            .WithNickels(4)
+            .BuildWithTimer(); 
+        
+        vendingMachine.SelectProduct(new Candy());
+
+        vendingMachine.Screen.Should().Be("THANK YOU");
+        timer.Advance(TimeSpan.FromSeconds(5));
+        vendingMachine.Screen.Should().Be("0,35 US$");
     }
 }

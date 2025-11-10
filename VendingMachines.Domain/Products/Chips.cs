@@ -2,5 +2,5 @@ namespace VendingMachines.Domain.Products;
 
 public record Chips : Product
 {
-    public override double Value => 0.50;
+    public override decimal Value => new(0.50);
 }
