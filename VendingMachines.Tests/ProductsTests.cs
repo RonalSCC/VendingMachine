@@ -1,5 +1,6 @@
 using AwesomeAssertions;
 using VendingMachines.Domain;
+using VendingMachines.Domain.Coins;
 
 namespace VendingMachines.Tests;
 
@@ -13,5 +14,19 @@ public class ProductsTests
         vendingMachine.SelectProduct(new Cola());
 
         vendingMachine.Screen.Should().Be("PRICE 1,00 US$");
+    }
+
+    [Fact]
+    public void Cuando_SeleccionenColaYElSaldoSeaIgualAlPrecioDelProducto_Debe_MostrarThankYou()
+    {
+        var vendingMachine = new VendingMachine();
+        vendingMachine.InsertCoin(new Quarter());
+        vendingMachine.InsertCoin(new Quarter());
+        vendingMachine.InsertCoin(new Quarter());
+        vendingMachine.InsertCoin(new Quarter());
+        
+        vendingMachine.SelectProduct(new Cola());
+
+        vendingMachine.Screen.Should().Be("THANK YOU");
     }
 }

@@ -24,6 +24,9 @@ public class VendingMachine
 
     public void SelectProduct(Cola cola)
     {
-        Screen = "PRICE 1,00 US$";
+        if(_purse.CurrentAmount == 0)
+            Screen = "PRICE 1,00 US$";
+        else
+            Screen = "THANK YOU";
     }
 }

@@ -18,7 +18,7 @@
 ## Product selection
 
 * ✅Si seleccionan cola y no hay suficiente dinero la maquina mostrará "Price 1,00 US$"
-* Si seleccionan cola y el saldo igual al del producto la maquina mostrará "Thank you"
+* ✅Si seleccionan cola y el saldo igual al del producto la maquina mostrará "Thank you"
 * Si seleccionan chips y no hay suficiente dinero la maquina mostrará "Price 0,50 US$"
 * Si seleccionan chips y el saldo igual al del producto la maquina mostrará "Thank you".
 * Si seleccionan caramelos y no hay sufuciente dinero la maquina mostrará "Price 0,65 US$"
