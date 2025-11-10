@@ -32,7 +32,6 @@ public class VendingMachine(ITimerVm timer)
             else
                 Screen = "THANK YOU";
             
-            // timer.Schedule(TimeSpan.FromSeconds(5), () => { Screen = "INSERT COIN";});
         }
         else if (product is Candy)
         {

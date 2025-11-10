@@ -125,4 +125,22 @@ public class ProductsTests
         timerFake.Advance(TimeSpan.FromSeconds(1));
         vendingMachine.Screen.Should().Be("INSERT COIN");
     }
+    
+    [Fact]
+    public void Cuando_SeleccionenCaramelosYElSaldoSea_0_65_Debe_MostrarTHANK_YOUyDespuesDe5SegundosINSERT_COIN()
+    {
+        var (vendingMachine, timerFake) = new VendingMachineTestBuilder()
+            .WithQuarters(2)
+            .WithDimes(1)
+            .WithNickels(1)
+            .BuildWithTimer();
+        
+        vendingMachine.SelectProduct(new Candy());
+
+        vendingMachine.Screen.Should().Be("THANK YOU");
+        timerFake.Advance(TimeSpan.FromSeconds(4));
+        vendingMachine.Screen.Should().Be("THANK YOU");
+        timerFake.Advance(TimeSpan.FromSeconds(1));
+        vendingMachine.Screen.Should().Be("INSERT COIN");
+    }
 }
