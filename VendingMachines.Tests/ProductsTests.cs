@@ -41,7 +41,7 @@ public class ProductsTests
     }
 
     [Fact]
-    public void Cuando_SeleccioneChipsYElSaldoEsIgualAlPrecioDelProducto_Debe_MostrarTHANKYOU()
+    public void Cuando_SeleccionenChipsYElSaldoEsIgualAlPrecioDelProducto_Debe_MostrarTHANKYOU()
     {
         var vendingMachine = new VendingMachine();
         vendingMachine.InsertCoin(new Quarter());
@@ -50,5 +50,15 @@ public class ProductsTests
         vendingMachine.SelectProduct(new Chips());
 
         vendingMachine.Screen.Should().Be("THANK YOU");
-    } 
+    }
+
+    [Fact]
+    public void Cuando_SeleccionenCaramelosYElSaldoSeaInsuficiente_Debe_MostrarPRICE0_65US()
+    {
+        var vendingMachine = new VendingMachine();
+        
+        vendingMachine.SelectProduct(new Candy());
+
+        vendingMachine.Screen.Should().Be("PRICE 0,65 US$");
+    }
 }
