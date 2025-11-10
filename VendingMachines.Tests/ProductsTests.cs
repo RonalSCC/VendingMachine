@@ -95,13 +95,29 @@ public class ProductsTests
     }
 
     [Fact]
-    public void Cuando_SeleccionenCualquierProductoYElSaldoSeaElValorDelProducto_Debe_MostrarTHANK_YOUyDespuesDe5SegundosINSERT_COIN()
+    public void Cuando_SeleccionenColaYElSaldoSea_1_00_Debe_MostrarTHANK_YOUyDespuesDe5SegundosINSERT_COIN()
     {
         var (vendingMachine, timerFake) = new VendingMachineTestBuilder()
             .WithQuarters(4)
             .BuildWithTimer();
         
         vendingMachine.SelectProduct(new Cola());
+
+        vendingMachine.Screen.Should().Be("THANK YOU");
+        timerFake.Advance(TimeSpan.FromSeconds(4));
+        vendingMachine.Screen.Should().Be("THANK YOU");
+        timerFake.Advance(TimeSpan.FromSeconds(1));
+        vendingMachine.Screen.Should().Be("INSERT COIN");
+    }
+    
+    [Fact]
+    public void Cuando_SeleccionenChipsYElSaldoSea_0_50_Debe_MostrarTHANK_YOUyDespuesDe5SegundosINSERT_COIN()
+    {
+        var (vendingMachine, timerFake) = new VendingMachineTestBuilder()
+            .WithDimes(5)
+            .BuildWithTimer();
+        
+        vendingMachine.SelectProduct(new Chips());
 
         vendingMachine.Screen.Should().Be("THANK YOU");
         timerFake.Advance(TimeSpan.FromSeconds(4));

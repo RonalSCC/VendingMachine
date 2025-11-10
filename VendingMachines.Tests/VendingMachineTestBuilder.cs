@@ -6,11 +6,11 @@ namespace VendingMachines.Tests;
 public class VendingMachineTestBuilder
 {
     private readonly VendingMachine _vendingMachine;
-    private TimerFake TimerVm => new();
+    private readonly TimerFake _timerVm = new();
 
     public VendingMachineTestBuilder()
     {
-        _vendingMachine = new VendingMachine(TimerVm);
+        _vendingMachine = new VendingMachine(_timerVm);
     }
     public VendingMachineTestBuilder WithNickels(int count)
     {
@@ -38,6 +38,6 @@ public class VendingMachineTestBuilder
     }
 
     public VendingMachine Build() => _vendingMachine;
-    public (VendingMachine VendingMachine, TimerFake Timer) BuildWithTimer() => new(_vendingMachine, TimerVm);
+    public (VendingMachine VendingMachine, TimerFake Timer) BuildWithTimer() => new(_vendingMachine, _timerVm);
 
 }
