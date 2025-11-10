@@ -1,6 +1,6 @@
 ## Vending Machine
 
-## Tests
+## Coins
 
 * ✅Cuando la maquina inicia debe decir "Insert Coin"
 * ✅Si ingresan moneda de Penny debe rechazarla
@@ -14,3 +14,16 @@
 * ✅Si ingresan dos monedas de Quarter la pantalla debe decir "50$"
 * ✅Si ingresan tres monedas de Quarter la pantalla debe decir "75$"
 * ✅Si ingresan una monda de Nickel, una de Dime y una de Quarter la pantalla debe decir "40$"
+
+## Product selection
+
+* ✅Si seleccionan cola y no hay suficiente dinero la maquina mostrará "Price 1,00 US$"
+* Si seleccionan cola y el saldo igual al del producto la maquina mostrará "Thank you"
+* Si seleccionan chips y no hay suficiente dinero la maquina mostrará "Price 0,50 US$"
+* Si seleccionan chips y el saldo igual al del producto la maquina mostrará "Thank you".
+* Si seleccionan caramelos y no hay sufuciente dinero la maquina mostrará "Price 0,65 US$"
+* Si seleccionan caramelos y el saldo igual al del producto la maquina mostrará "Thank you".
+* Si seleccionan cola y sobra dinero la maquina mostrará "Thank you" y después de 5 segundos mostrará el saldo restante
+* Si seleccionan chips y sobra dinero la maquina mostrará "Thank you" y después de 5 segundos mostrará el saldo restante
+* Si seleccionan caramelos y sobra dinero la maquina mostrará "Thank you" y después de 5 segundos mostrará el saldo restante
+* Si seleccionan cualquier producto y el saldo igual al del producto debe mostrar "Thank You" y después de 5 segundos "Insert Coin", la maquina debe reestrablecer el saldo a 0

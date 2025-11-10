@@ -21,4 +21,9 @@ public class VendingMachine
     }
 
     public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);
+
+    public void SelectProduct(Cola cola)
+    {
+        Screen = "PRICE 1,00 US$";
+    }
 }

@@ -4,7 +4,7 @@ using VendingMachines.Domain.Coins;
 
 namespace VendingMachines.Tests;
 
-public class VendingMachinesTests
+public class CoinTests
 {
     private readonly VendingMachine _vendingMachine = new();
 
