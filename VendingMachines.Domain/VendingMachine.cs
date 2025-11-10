@@ -18,19 +18,19 @@ public class VendingMachine(ITimerVm timer)
         }
 
         _purse.Add(coin);
-        Screen = _purse.CurrentAmount.ToString("N2") + "$";
+        Screen = FormatValueWithTwoDecimals(_purse.CurrentAmount) + "$";
     }
 
     public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);
 
     public void SelectProduct(Product product)
     {
-        if(_purse.CurrentAmount < product.Value)
-            Screen = $"PRICE {product.Value.ToString("N2")} US$";
-        else 
-            Screen = "THANK YOU";
-            
+        Screen = _purse.IsThereEnoughMoney(product.Value)
+            ? "THANK YOU"
+            : $"PRICE {FormatValueWithTwoDecimals(product.Value)} US$";
+
         timer.Schedule(TimeSpan.FromSeconds(5), () => { Screen = "INSERT COIN";});
-        
     }
+
+    private static string FormatValueWithTwoDecimals(double value) => value.ToString("N2");
 }

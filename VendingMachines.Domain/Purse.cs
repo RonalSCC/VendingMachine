@@ -8,4 +8,5 @@ public class Purse
     public double CurrentAmount => _currentCoins.Sum(coin => coin.Value);
 
     public void Add(Coin coin) => _currentCoins.Add(coin);
+    public bool IsThereEnoughMoney(double productValue) => CurrentAmount == productValue;
 }
