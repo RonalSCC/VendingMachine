@@ -29,4 +29,14 @@ public class ProductsTests
 
         vendingMachine.Screen.Should().Be("THANK YOU");
     }
+
+    [Fact]
+    public void Cuando_SeleccionenChipsYNoHaySuficienteSaldo_Debe_MostrarPRICE0_50US()
+    {
+        var vendingMachine = new VendingMachine();
+        
+        vendingMachine.SelectProduct(new Chips());
+
+        vendingMachine.Screen.Should().Be("PRICE 0,50 US$");
+    }
 }

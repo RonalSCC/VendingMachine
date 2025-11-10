@@ -22,11 +22,19 @@ public class VendingMachine
 
     public bool HasInCoinReturn(params List<Coin> monedas) => _coinReturn.HasInCoinReturn(monedas);
 
-    public void SelectProduct(Cola cola)
+    public void SelectProduct(Product product)
     {
-        if(_purse.CurrentAmount == 0)
-            Screen = "PRICE 1,00 US$";
+        if (product is Chips)
+        {
+            Screen = "PRICE 0,50 US$";
+        }
         else
-            Screen = "THANK YOU";
+        {
+            if(_purse.CurrentAmount == 0)
+                Screen = "PRICE 1,00 US$";
+            else
+                Screen = "THANK YOU";
+        }
+            
     }
 }

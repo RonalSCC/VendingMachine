@@ -1,3 +1,3 @@
 namespace VendingMachines.Domain;
 
-public record Cola();
+public record Cola : Product;
