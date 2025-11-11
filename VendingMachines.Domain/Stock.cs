@@ -4,7 +4,7 @@ namespace VendingMachines.Domain;
 
 public class Stock(int countOfColas, int countOfChips, int countOfCandies)
 {
-    public bool IsInStock(Product product)
+    public bool IsAvailable(Product product)
     {
         switch (product)
         {
