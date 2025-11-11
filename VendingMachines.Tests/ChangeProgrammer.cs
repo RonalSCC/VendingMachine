@@ -1,9 +1,9 @@
 using VendingMachines.Domain;
-using VendingMachines.Domain.Timer;
+using VendingMachines.Domain.Programmer;
 
 namespace VendingMachines.Tests;
 
-public class TimerFake : ITimerVendingMachine
+public class ChangeProgrammer : IChangeProgrammer
 {
     private List<(TimeSpan delay, Action action)> _scheduledActions = [];
     private TimeSpan _now = TimeSpan.Zero;

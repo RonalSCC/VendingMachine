@@ -1,10 +1,10 @@
 using VendingMachines.Domain.Coins;
 using VendingMachines.Domain.Products;
-using VendingMachines.Domain.Timer;
+using VendingMachines.Domain.Programmer;
 
 namespace VendingMachines.Domain;
 
-public class VendingMachine(ITimerVendingMachine timer)
+public class VendingMachine(Stock stock, IChangeProgrammer timer)
 {
     private readonly CoinReturn _coinReturn = new();
     private readonly Purse _purse = new();
@@ -24,19 +24,27 @@ public class VendingMachine(ITimerVendingMachine timer)
     
     public void SelectProduct(Product product)
     {
-        if (_purse.IsThereEnoughMoney(product.Value))
+        if (!stock.IsInStock(product))
         {
-            _purse.SubtractFromTheBalance(product.Value);
-            AddCoinsOfThePurseInTheCoinReturn();
-            timer.Schedule(TimeSpan.FromSeconds(5), () => _purse.Clear());
-            Screen = "THANK YOU";
+            Screen = "SOLD OUT";
         }
         else
         {
-            Screen = $"PRICE {FormatValueWithTwoDecimals(product.Value)}";
-        }
+            if (_purse.IsThereEnoughMoney(product.Value))
+            {
+                _purse.SubtractFromTheBalance(product.Value);
+                AddCoinsOfThePurseInTheCoinReturn();
+                timer.Schedule(TimeSpan.FromSeconds(5), () => _purse.Clear());
+                Screen = "THANK YOU";
+            }
+            else
+            {
+                Screen = $"PRICE {FormatValueWithTwoDecimals(product.Value)}";
+            }
 
-        NormalizeScreenAfterFiveSeconds();
+            NormalizeScreenAfterFiveSeconds();
+        }
+        
     }
 
     private void NormalizeScreenAfterFiveSeconds()

@@ -33,3 +33,9 @@
 
 ## Devolver monedas
 * ✅Si ingresan dinero y devuelven las monedas debe quedar en la bandeja el dinero que se ingresó 
+
+## Agotado
+
+* Si seleccionan un articulo y no hay stock debe mostrar en pantalla "SOLD OUT"
+* Si seleccionan un articulo y no hay stock debe mostrar en pantalla "SOLD OUT" y 5 segundos despues "INSERT COIN"
+* Si seleccionan un articulo y no hay stock pero hay saldo debe mostrar en pantalla "SOLD OUT" y 5 segundos despues el monto que ha ingresado

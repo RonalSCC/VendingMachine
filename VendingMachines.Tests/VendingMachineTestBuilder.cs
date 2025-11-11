@@ -5,12 +5,13 @@ namespace VendingMachines.Tests;
 
 public class VendingMachineTestBuilder
 {
-    private readonly VendingMachine _vendingMachine;
-    private readonly TimerFake _timerVm = new();
+    private VendingMachine _vendingMachine;
+    private readonly ChangeProgrammer _timerVm = new();
+    private readonly Stock _stock = new(5, 5,5); 
 
     public VendingMachineTestBuilder()
     {
-        _vendingMachine = new VendingMachine(_timerVm);
+        _vendingMachine = new VendingMachine(_stock, _timerVm);
     }
     public VendingMachineTestBuilder WithNickels(int count)
     {
@@ -29,6 +30,12 @@ public class VendingMachineTestBuilder
         return this;
     }
 
+    public VendingMachineTestBuilder WithStock(Stock stock)
+    {
+        _vendingMachine = new VendingMachine(stock, _timerVm);
+        return this;
+    } 
+
     private void Repeat(int limit, Action action)
     {
         for (int i = 0; i < limit; i++)
@@ -38,6 +45,6 @@ public class VendingMachineTestBuilder
     }
 
     public VendingMachine Build() => _vendingMachine;
-    public (VendingMachine VendingMachine, TimerFake Timer) BuildWithTimer() => new(_vendingMachine, _timerVm);
+    public (VendingMachine VendingMachine, ChangeProgrammer Timer) BuildWithTimer() => new(_vendingMachine, _timerVm);
 
 }
