@@ -3,7 +3,7 @@ using VendingMachines.Domain.Programmer;
 
 namespace VendingMachines.Tests;
 
-public class ChangeProgrammer : IChangeProgrammer
+public class ChangeProgrammerTests : IChangeProgrammer
 {
     private List<(TimeSpan delay, Action action)> _scheduledActions = [];
     private TimeSpan _now = TimeSpan.Zero;

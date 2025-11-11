@@ -8,7 +8,7 @@ public class CoinTests
 {
     private readonly VendingMachine _vendingMachine = new(
         new Stock(1, 1, 1),
-        new ChangeProgrammer());
+        new ChangeProgrammerTests());
 
     [Fact]
     public void Cuando_LaMaquinaInicia_Debe_DecirInsertCoin()

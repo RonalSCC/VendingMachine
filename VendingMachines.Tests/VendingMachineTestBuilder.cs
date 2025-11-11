@@ -6,7 +6,7 @@ namespace VendingMachines.Tests;
 public class VendingMachineTestBuilder
 {
     private VendingMachine _vendingMachine;
-    private readonly ChangeProgrammer _timerVm = new();
+    private readonly ChangeProgrammerTests _timerVm = new();
     private readonly Stock _stock = new(5, 5,5); 
 
     public VendingMachineTestBuilder()
@@ -45,6 +45,6 @@ public class VendingMachineTestBuilder
     }
 
     public VendingMachine Build() => _vendingMachine;
-    public (VendingMachine VendingMachine, ChangeProgrammer Timer) BuildWithTimer() => new(_vendingMachine, _timerVm);
+    public (VendingMachine VendingMachine, ChangeProgrammerTests Timer) BuildWithTimer() => new(_vendingMachine, _timerVm);
 
 }
