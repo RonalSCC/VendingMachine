@@ -27,6 +27,7 @@ public class VendingMachine(Stock stock, IChangeProgrammer timer)
         if (!stock.IsInStock(product))
         {
             Screen = "SOLD OUT";
+            timer.Schedule(TimeSpan.FromSeconds(5), () => Screen = "INSERT COIN");
         }
         else
         {
@@ -41,7 +42,7 @@ public class VendingMachine(Stock stock, IChangeProgrammer timer)
             {
                 Screen = $"PRICE {FormatValueWithTwoDecimals(product.Value)}";
             }
-
+            
             NormalizeScreenAfterFiveSeconds();
         }
         

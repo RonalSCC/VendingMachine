@@ -17,4 +17,18 @@ public class SoldOutTests
 
         vendingMachine.Screen.Should().Be("SOLD OUT");
     }
+
+    [Fact]
+    public void Cuando_SeleccionanUnProductoYNoHayStock_Debe_MostrarEnPantallaSOLD_OUTyDespuesDe5SegundosINSERT_COIN()
+    {
+        var (vendingMachine, programmer) = new VendingMachineTestBuilder()
+            .WithStock(new Stock(0, 0, 0))
+            .BuildWithTimer();
+        
+        vendingMachine.SelectProduct(new Cola());
+
+        vendingMachine.Screen.Should().Be("SOLD OUT");
+        programmer.Advance(TimeSpan.FromSeconds(5));
+        vendingMachine.Screen.Should().Be("INSERT COIN");
+    }
 }
